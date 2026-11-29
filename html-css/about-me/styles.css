@@ -1,0 +1,41 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.innerHeader {
+  justify-content: space-around;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background-color: #d9f2c6;
+  margin: 0;
+  padding: 18px;
+}
+
+.avatar img,
+.github img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  transition: box-shadow 0.2s;
+}
+
+.avatar img:hover,
+.github img:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.centerComment {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.centerComment h2 {
+  margin-bottom: 4px;
+}
+.centerComment h6 {
+  margin: 0;
+}
