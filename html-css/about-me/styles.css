@@ -4,10 +4,49 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 header {
   position: sticky;
   top: 0;
   z-index: 100;
+}
+
+nav {
+  position: fixed;
+  top: 84px;
+  left: 0;
+  width: 180px;
+  height: calc(100wh - 84px);
+  background-color: #f3faee;
+  padding: 24px 16px;
+}
+
+nav ul {
+  list-style: none;
+}
+
+nav a {
+  display: block;
+  padding: 10px 12px;
+  color: #333;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+nav a:hover {
+  background-color: #d9f2c6;
+}
+
+main {
+  margin-left: 180px;
+}
+
+section {
+  min-height: 100wh;
+  scroll-margin-top: 84px;
 }
 
 .innerHeader {
