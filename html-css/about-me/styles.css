@@ -87,6 +87,7 @@ section {
 
 #photo-dump {
   margin-top: 16px;
+  margin-bottom: 0px;
 }
 
 #photo-dump h3 {
@@ -166,4 +167,53 @@ section {
   background-color: #8000ff;
   grid-column-start: 4;
   grid-row-start: 3;
+}
+
+#gallery {
+  overflow: hidden;
+}
+
+.gallery-track {
+  display: flex; /* 사진을 가로 한 줄로 */
+  gap: 16px; /* 사진 사이 간격 */
+  overflow-x: auto; /* 넘치는 부분은 가로 스크롤 */
+  scroll-snap-type: x mandatory; /* 가로 방향으로, 항상 사진에 딱 맞춰 멈춤 */
+  padding: 16px 0;
+  scrollbar-width: none;
+  width: max-content;
+  overflow: hidden;
+  animation: scroll 40s linear infinite;
+}
+
+.gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-track:hover {
+  animation-play-state: paused;
+}
+
+.gallery-item {
+  flex: 0 0 300px; /* 줄어들지도 늘어나지도 않는 300px 너비 */
+  height: 400px;
+  scroll-snap-align: start; /* 사진의 왼쪽 끝을 기준으로 멈춤 */
+  border-radius: 12px;
+  margin-right: 16px;
+  overflow: hidden;
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
