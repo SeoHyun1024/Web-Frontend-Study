@@ -1,0 +1,521 @@
+/* ===== 초기화 & 기본 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --header-h: 84px; /* 헤더 높이: nav 위치, 스크롤 이동 위치에 같이 쓰임 */
+  --nav-w: 180px; /* 왼쪽 nav 너비: main, footer 왼쪽 여백에 같이 쓰임 */
+  --color-primary: #f3cdec; /* 헤더, 푸터, nav hover 색 */
+  --color-primary-light: #f3e8f1; /* nav 배경색 */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column; /* footer를 항상 맨 아래로 */
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+  line-height: 1.5;
+  color: #222;
+}
+
+/* ===== 헤더 ===== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.innerHeader {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: var(--header-h);
+  padding: 0 18px;
+  background-color: var(--color-primary);
+}
+
+.avatar img,
+.github img {
+  display: block; /* 이미지 아래 생기는 빈틈 제거 */
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  transition: box-shadow 0.2s;
+}
+
+.avatar img:hover,
+.github img:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.centerComment {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.centerComment h1 {
+  font-size: 24px;
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+
+.centerComment p {
+  font-size: 14px;
+  color: #555;
+}
+
+/* ===== 왼쪽 네비게이션 ===== */
+nav {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  width: var(--nav-w);
+  height: calc(100vh - var(--header-h));
+  padding: 24px 16px;
+  background-color: var(--color-primary-light);
+}
+
+nav ul {
+  list-style: none;
+}
+
+nav a {
+  display: block;
+  padding: 10px 12px;
+  color: #333;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+nav a:hover {
+  background-color: var(--color-primary);
+}
+
+/* ===== 본문 공통 ===== */
+main {
+  flex: 1; /* 남는 세로 공간 채우기 → footer가 아래로 */
+  margin-left: var(--nav-w); /* nav 너비만큼 비우기 */
+}
+
+section {
+  padding: 48px 40px; /* 모든 섹션 여백 통일 */
+  scroll-margin-top: var(--header-h); /* 이동했을 때 헤더에 가려지지 않게 */
+}
+
+section h3 {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+/* ===== 포토 덤프 ===== */
+#wrapper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 250px);
+  gap: 8px;
+}
+
+#wrapper .box {
+  overflow: hidden;
+  min-width: 0;
+  border-radius: 16px;
+}
+
+#wrapper .box img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+#wrapper .box:hover img {
+  transform: scale(1.1);
+}
+
+.box1 {
+  grid-row-start: 1;
+  grid-column-start: 1;
+}
+
+.box2 {
+  grid-row-start: 1;
+  grid-column-start: 2;
+}
+
+.box3 {
+  grid-column-start: 3;
+  grid-column-end: 5;
+  grid-row-start: 1;
+}
+
+.box4 {
+  grid-column-start: 1;
+  grid-column-end: 4;
+  grid-row-start: 2;
+  grid-row-end: 4;
+}
+
+.box5 {
+  grid-column-start: 4;
+  grid-row-start: 2;
+}
+
+.box6 {
+  grid-column-start: 4;
+  grid-row-start: 3;
+}
+
+/* ===== 갤러리 (무한 루프) ===== */
+#gallery {
+  overflow: hidden; /* 화면 밖으로 나간 사진 잘라내기 */
+}
+
+.gallery-track {
+  display: flex;
+  width: max-content;
+  animation: scroll 40s linear infinite;
+}
+
+.gallery-track:hover {
+  animation-play-state: paused;
+}
+
+.gallery-item {
+  flex: 0 0 300px; /* 줄어들지도 늘어나지도 않는 300px 너비 */
+  height: 400px;
+  margin-right: 16px; /* gap 대신 margin: 이음새가 딱 맞도록 */
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ===== 프로젝트 카드 ===== */
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 기본: 5열 */
+  gap: 20px;
+}
+
+@media (max-width: 1280px) {
+  .card-list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .card-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .card-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.card {
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.card-thumb {
+  aspect-ratio: 4 / 3; /* 가로:세로 비율 고정 → 모든 카드 썸네일 크기가 같아짐 */
+  overflow: hidden;
+}
+
+.card-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 비율 유지하며 꽉 채우고 넘치는 부분은 잘라냄 */
+}
+
+.card-body {
+  padding: 16px;
+}
+
+.card-title {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.card-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 0;
+  border: none;
+  border-radius: 999px; /* 알약 모양 */
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.15s ease;
+}
+
+/* 평소: 연한 배경 + 진한 글자 */
+.btn-like {
+  background-color: #ffe8ec;
+  color: #e5486a;
+}
+
+.btn-dislike {
+  background-color: #eef1f4;
+  color: #5b6b7a;
+}
+
+/* hover: 배경을 진하게 채우고 살짝 빛나는 그림자 */
+.btn-like:hover {
+  background-color: #ff5c7c;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(255, 92, 124, 0.4);
+}
+
+.btn-dislike:hover {
+  background-color: #5b6b7a;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(91, 107, 122, 0.4);
+}
+
+/* 클릭하는 순간 살짝 눌리는 느낌 */
+.btn:active {
+  transform: scale(0.95);
+}
+
+/* 키보드(Tab)로 선택했을 때 테두리 표시 */
+.btn:focus-visible {
+  outline: 2px solid #333;
+  outline-offset: 2px;
+}
+
+/* ===== 공지 ===== */
+#announcement {
+  background-color: #e4f8fd;
+}
+
+.announcement-box {
+  list-style: none;
+  padding: 32px 40px;
+  background-color: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.announcement-box li {
+  font-size: 17px;
+  color: #333;
+}
+
+.announcement-box li + li {
+  margin-top: 16px;
+}
+
+.announcement-box li::before {
+  content: "📢";
+  margin-right: 12px;
+}
+
+.announcement-box li::after {
+  content: "✅";
+  margin-left: 12px;
+}
+
+/* ===== 푸터 ===== */
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-left: var(--nav-w); /* nav에 가려지지 않게 */
+  padding: 24px 40px; /* 좌우 여백을 section과 맞춤 */
+  background-color: var(--color-primary);
+  font-size: 14px;
+  color: #555;
+}
+
+footer a {
+  color: #555;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-track {
+    animation: none;
+  }
+}
+
+/* ===== 모바일 (768px 이하) ===== */
+@media (max-width: 768px) {
+  :root {
+    --header-h: 64px;
+    --nav-w: 0px; /* 왼쪽 nav가 없어지므로 main, footer 왼쪽 여백도 0 */
+    --nav-h: 52px; /* 가로 메뉴 높이 */
+  }
+
+  /* 헤더: 양 끝 정렬, 크기 축소 */
+  .innerHeader {
+    justify-content: space-between;
+    padding: 0 16px;
+  }
+
+  .avatar img,
+  .github img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .centerComment h1 {
+    font-size: 20px;
+  }
+
+  .centerComment p {
+    font-size: 12px;
+  }
+
+  /* nav: 왼쪽 세로 메뉴 → 헤더 아래 가로 메뉴 */
+  nav {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 99;
+    width: 100%;
+    height: var(--nav-h);
+    padding: 8px 16px;
+  }
+
+  nav ul {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto; /* 메뉴가 많아지면 가로로 넘기기 */
+    scrollbar-width: none;
+  }
+
+  nav a {
+    padding: 6px 12px;
+    white-space: nowrap; /* 메뉴 글자가 두 줄로 꺾이지 않게 */
+  }
+
+  /* 섹션: 여백 축소, 이동 위치에 가로 메뉴 높이도 포함 */
+  section {
+    padding: 32px 16px;
+    scroll-margin-top: calc(var(--header-h) + var(--nav-h));
+  }
+
+  section h3 {
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+
+  /* 포토 덤프: 4열 → 2열, 가로로 긴 사진은 2칸 차지 */
+  #wrapper {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: 160px;
+    gap: 6px;
+  }
+
+  #wrapper .box {
+    grid-column: auto;
+    grid-row: auto;
+    border-radius: 12px;
+  }
+
+  #wrapper .box3,
+  #wrapper .box4 {
+    grid-column: span 2;
+  }
+
+  #wrapper .box4 {
+    grid-row: span 2;
+  }
+
+  /* 갤러리: 사진 크기 축소 */
+  .gallery-item {
+    flex-basis: 200px;
+    height: 270px;
+    margin-right: 12px;
+  }
+
+  /* 카드: 간격 축소 */
+  .card-list {
+    gap: 12px;
+  }
+
+  .card-body {
+    padding: 12px;
+  }
+
+  .card-title {
+    font-size: 14px;
+  }
+
+  .btn {
+    font-size: 12px;
+    padding: 8px 0;
+  }
+
+  /* 공지 */
+  .announcement-box {
+    padding: 20px;
+  }
+
+  .announcement-box li {
+    font-size: 15px;
+  }
+
+  /* 푸터: 세로로 쌓기 */
+  footer {
+    flex-direction: column;
+    gap: 4px;
+    padding: 20px 16px;
+    text-align: center;
+  }
+}
