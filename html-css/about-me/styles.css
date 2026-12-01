@@ -61,9 +61,15 @@ header {
   align-items: center;
 }
 
-.centerComment h2 {
+.centerComment h1 {
+  font-size: 24px;
   line-height: 1.2;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
+}
+
+.centerComment p {
+  font-size: 14px;
+  color: #555;
 }
 
 /* ===== 왼쪽 네비게이션 ===== */
@@ -384,5 +390,132 @@ footer a:hover {
 @media (prefers-reduced-motion: reduce) {
   .gallery-track {
     animation: none;
+  }
+}
+
+/* ===== 모바일 (768px 이하) ===== */
+@media (max-width: 768px) {
+  :root {
+    --header-h: 64px;
+    --nav-w: 0px; /* 왼쪽 nav가 없어지므로 main, footer 왼쪽 여백도 0 */
+    --nav-h: 52px; /* 가로 메뉴 높이 */
+  }
+
+  /* 헤더: 양 끝 정렬, 크기 축소 */
+  .innerHeader {
+    justify-content: space-between;
+    padding: 0 16px;
+  }
+
+  .avatar img,
+  .github img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .centerComment h1 {
+    font-size: 20px;
+  }
+
+  .centerComment p {
+    font-size: 12px;
+  }
+
+  /* nav: 왼쪽 세로 메뉴 → 헤더 아래 가로 메뉴 */
+  nav {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 99;
+    width: 100%;
+    height: var(--nav-h);
+    padding: 8px 16px;
+  }
+
+  nav ul {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto; /* 메뉴가 많아지면 가로로 넘기기 */
+    scrollbar-width: none;
+  }
+
+  nav a {
+    padding: 6px 12px;
+    white-space: nowrap; /* 메뉴 글자가 두 줄로 꺾이지 않게 */
+  }
+
+  /* 섹션: 여백 축소, 이동 위치에 가로 메뉴 높이도 포함 */
+  section {
+    padding: 32px 16px;
+    scroll-margin-top: calc(var(--header-h) + var(--nav-h));
+  }
+
+  section h3 {
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+
+  /* 포토 덤프: 4열 → 2열, 가로로 긴 사진은 2칸 차지 */
+  #wrapper {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: 160px;
+    gap: 6px;
+  }
+
+  #wrapper .box {
+    grid-column: auto;
+    grid-row: auto;
+    border-radius: 12px;
+  }
+
+  #wrapper .box3,
+  #wrapper .box4 {
+    grid-column: span 2;
+  }
+
+  #wrapper .box4 {
+    grid-row: span 2;
+  }
+
+  /* 갤러리: 사진 크기 축소 */
+  .gallery-item {
+    flex-basis: 200px;
+    height: 270px;
+    margin-right: 12px;
+  }
+
+  /* 카드: 간격 축소 */
+  .card-list {
+    gap: 12px;
+  }
+
+  .card-body {
+    padding: 12px;
+  }
+
+  .card-title {
+    font-size: 14px;
+  }
+
+  .btn {
+    font-size: 12px;
+    padding: 8px 0;
+  }
+
+  /* 공지 */
+  .announcement-box {
+    padding: 20px;
+  }
+
+  .announcement-box li {
+    font-size: 15px;
+  }
+
+  /* 푸터: 세로로 쌓기 */
+  footer {
+    flex-direction: column;
+    gap: 4px;
+    padding: 20px 16px;
+    text-align: center;
   }
 }
